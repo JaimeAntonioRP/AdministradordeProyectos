@@ -1,0 +1,168 @@
+/* Estilos base y variables para Administrador de Proyectos
+	 Archivo: public/css/estilos.css
+	 Notas: estilos genéricos y responsivos para contenedores, tarjetas,
+	 botones, formularios y área de subida de archivos. Ajusta colores según
+	 la identidad de tu app.
+*/
+
+:root{
+	--bg:#f6f7fb;
+	--card:#ffffff;
+	--muted:#6b7280; /* gris medio */
+	--text:#111827; /* gris muy oscuro */
+	--primary:#2563eb; /* azul */
+	--primary-600:#1d4ed8;
+	--accent:#06b6d4; /* cian */
+	--success:#10b981;
+	--danger:#ef4444;
+	--glass: rgba(255,255,255,0.6);
+	--radius:12px;
+	--shadow: 0 6px 18px rgba(15,23,42,0.08);
+	--container-width:1100px;
+}
+
+/* Reset mínimo */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background:var(--bg);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	line-height:1.45;
+}
+S
+/* Contenedor centrado y responsivo */
+.container{
+	width:100%;
+	max-width:var(--container-width);
+	margin-left:auto;
+	margin-right:auto;
+	padding:20px;
+}
+
+/* Cabecera simple */
+.app-header{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:16px;
+	padding:18px 20px;
+	background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+	border-radius:var(--radius);
+	box-shadow:var(--shadow);
+}
+.app-title{font-weight:700; font-size:1.15rem}
+.app-subtitle{color:var(--muted); font-size:0.9rem}
+
+/* Botones */
+.btn{
+	display:inline-flex;
+	align-items:center;
+	gap:8px;
+	padding:8px 14px;
+	border-radius:10px;
+	border:0;
+	cursor:pointer;
+	font-weight:600;
+	transition:all .15s ease;
+}
+.btn:focus{outline:2px solid rgba(37,99,235,0.18); outline-offset:2px}
+.btn-primary{
+	background:var(--primary);
+	color:white;
+	box-shadow: 0 6px 14px rgba(37,99,235,0.12);
+}
+.btn-primary:hover{background:var(--primary-600); transform:translateY(-1px)}
+.btn-ghost{
+	background:transparent;
+	color:var(--primary);
+	border:1px solid rgba(37,99,235,0.12);
+}
+.btn-danger{background:var(--danger); color:white}
+.btn-small{padding:6px 10px; font-size:0.85rem}
+
+/* Grid de proyectos/tareas */
+.grid{
+	display:grid;
+	grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+	gap:18px;
+}
+
+/* Tarjeta */
+.card{
+	background:var(--card);
+	border-radius:12px;
+	padding:16px;
+	box-shadow:var(--shadow);
+	border:1px solid rgba(15,23,42,0.03);
+}
+.card-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{font-weight:700}
+.card-meta{color:var(--muted);font-size:0.9rem}
+
+/* Proyecto - lista y elemento */
+.project-item{display:flex;flex-direction:column;gap:10px}
+.project-top{display:flex;align-items:center;gap:12px}
+.project-avatar{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.project-info{flex:1}
+.project-name{font-weight:700}
+.project-desc{color:var(--muted);font-size:0.9rem}
+
+/* Estado/Badge */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600;font-size:0.8rem}
+.badge-neutral{background:rgba(15,23,42,0.06); color:var(--text)}
+.badge-success{background:rgba(16,185,129,0.12); color:var(--success)}
+.badge-danger{background:rgba(239,68,68,0.12); color:var(--danger)}
+.badge-accent{background:rgba(6,182,212,0.12); color:var(--accent)}
+
+/* Lista de tareas dentro de la tarjeta */
+.task-list{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.task-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:linear-gradient(180deg, rgba(0,0,0,0.01), transparent)}
+.task-title{flex:1}
+.task-meta{color:var(--muted);font-size:0.85rem}
+
+/* Formulario básico */
+.form-row{display:flex;flex-direction:column;gap:8px}
+label{font-weight:600;font-size:0.9rem}
+input[type="text"], input[type="email"], textarea, select{
+	width:100%;
+	padding:10px 12px;
+	border-radius:10px;
+	border:1px solid rgba(15,23,42,0.06);
+	background:linear-gradient(180deg, #fff, #fcfcfd);
+}
+textarea{min-height:110px;resize:vertical}
+
+/* Zona de subida de archivos */
+.uploader{
+	display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+	padding:18px;border-radius:12px;border:2px dashed rgba(15,23,42,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+}
+.uploader.dragover{border-color:var(--primary); background:rgba(37,99,235,0.03)}
+.uploader p{margin:0;color:var(--muted)}
+
+/* Pequeñas utilidades */
+.muted{color:var(--muted)}
+.text-center{text-align:center}
+.flex{display:flex}
+.stack{display:flex;flex-direction:column}
+.gap-sm{gap:8px}.gap-md{gap:14px}.gap-lg{gap:20px}
+
+/* Responsive tweaks */
+@media (max-width:768px){
+	.container{padding:14px}
+	.app-header{flex-direction:column;align-items:flex-start}
+	.card{padding:12px}
+}
+
+/* Pequeño sistema de accesibilidad (modo alto contraste básico) */
+@media (prefers-contrast:more){
+	:root{--bg:#fff;--card:#fff;--text:#000}
+	.card{border:2px solid rgba(0,0,0,0.06)}
+}
+
+/* Fin de estilos */
+
